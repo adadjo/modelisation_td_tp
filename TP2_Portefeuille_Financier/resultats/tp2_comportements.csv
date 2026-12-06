@@ -1,0 +1,7 @@
+actif,corr_moyenne_autres,volatilite_annualisee_%,groupe_cluster,profil
+ACTION_TECH,0.266,33.202,2,évolue avec le marché actions ; très volatil
+ACTION_BANQUE,0.257,25.553,2,évolue avec le marché actions ; très volatil
+FONDS_ACTIONS,0.333,16.558,2,évolue avec le marché actions
+OBLIGATION_ETAT,0.012,3.765,1,diversifiant : peu corrélé aux autres actifs
+OR,0.006,16.111,1,diversifiant : peu corrélé aux autres actifs
+DEVISE_USD,-0.037,8.031,3,diversifiant : peu corrélé aux autres actifs

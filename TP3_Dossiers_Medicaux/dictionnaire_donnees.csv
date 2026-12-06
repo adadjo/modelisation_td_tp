@@ -1,0 +1,28 @@
+﻿table;colonne;description;type_sql;cle;contraintes;exemple
+patient;id_patient;Identifiant unique du patient (généré automatiquement);INTEGER;PK;NOT NULL, IDENTITY;1
+patient;nom;Nom de famille du patient;VARCHAR(50);;NOT NULL;Diop
+patient;prenom;Prénom du patient;VARCHAR(50);;NOT NULL;Mamadou
+patient;date_naissance;Date de naissance (sert au calcul de l'âge);DATE;;"NOT NULL ; ≥ 1900-01-01";1958-03-14
+patient;sexe;Sexe du patient : F (féminin) ou M (masculin);CHAR(1);;"NOT NULL ; CHECK IN ('F','M')";M
+patient;telephone;Numéro de téléphone (format libre, facultatif);VARCHAR(20);;NULL autorisé;+221 77 000 00 01
+medecin;id_medecin;Identifiant unique du médecin (généré automatiquement);INTEGER;PK;NOT NULL, IDENTITY;3
+medecin;nom;Nom de famille du médecin;VARCHAR(50);;NOT NULL;Ndoye
+medecin;prenom;Prénom du médecin;VARCHAR(50);;NOT NULL;Papa
+medecin;specialite;Spécialité médicale exercée;VARCHAR(60);;NOT NULL;Cardiologie
+consultation;id_consultation;Identifiant unique de la consultation (généré automatiquement);INTEGER;PK;NOT NULL, IDENTITY;12
+consultation;date_consultation;Date de la consultation;DATE;;NOT NULL;2026-01-20
+consultation;motif;Motif de consultation (plainte exprimée par le patient);VARCHAR(200);;NOT NULL;Contrôle de la tension artérielle
+consultation;diagnostic;Diagnostic posé par le médecin (vide tant qu'il n'est pas établi);VARCHAR(200);;NULL autorisé;Hypertension artérielle
+consultation;id_patient;Patient concerné par la consultation;INTEGER;FK → patient;"NOT NULL ; ON DELETE RESTRICT";1
+consultation;id_medecin;Médecin ayant réalisé la consultation;INTEGER;FK → medecin;"NOT NULL ; ON DELETE RESTRICT";3
+medicament;id_medicament;Identifiant unique du médicament (généré automatiquement);INTEGER;PK;NOT NULL, IDENTITY;12
+medicament;nom;Dénomination commune (DCI) du médicament;VARCHAR(100);;NOT NULL;Métformine
+medicament;dosage;Dosage ou forme du médicament;VARCHAR(50);;"NOT NULL ; UNIQUE avec nom";850 mg
+prescription;id_prescription;Identifiant unique de l'ordonnance (généré automatiquement);INTEGER;PK;NOT NULL, IDENTITY;7
+prescription;date_prescription;Date de rédaction de l'ordonnance;DATE;;NOT NULL;2026-01-20
+prescription;id_patient;Patient bénéficiaire de l'ordonnance;INTEGER;FK → patient;"NOT NULL ; ON DELETE RESTRICT";1
+prescription;id_medecin;Médecin prescripteur;INTEGER;FK → medecin;"NOT NULL ; ON DELETE RESTRICT";3
+prescription_medicament;id_prescription;Ordonnance contenant la ligne de traitement;INTEGER;PK, FK → prescription;"NOT NULL ; ON DELETE CASCADE";7
+prescription_medicament;id_medicament;Médicament prescrit sur cette ligne;INTEGER;PK, FK → medicament;"NOT NULL ; ON DELETE RESTRICT";15
+prescription_medicament;posologie;Mode de prise (quantité et fréquence);VARCHAR(150);;NOT NULL;1 comprimé par jour le matin
+prescription_medicament;duree;Durée du traitement, en jours;INTEGER;;"NOT NULL ; CHECK duree > 0";90

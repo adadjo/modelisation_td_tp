@@ -1,0 +1,53 @@
+{
+ "n": 768,
+ "n_app": 614,
+ "n_test": 154,
+ "effectifs": {
+  "0": 500,
+  "1": 268
+ },
+ "zeros": {
+  "glucose": 5,
+  "tension_diastolique": 35,
+  "pli_cutane": 227,
+  "insuline": 374,
+  "imc": 11
+ },
+ "lignes_completes": 392,
+ "cv": [
+  {
+   "modele": "Régression logistique",
+   "meilleurs_parametres": "{'C': 0.1}",
+   "auc_cv_moyenne": 0.8443867663344408,
+   "auc_cv_ecart_type": 0.016044506262800146
+  },
+  {
+   "modele": "Random Forest",
+   "meilleurs_parametres": "{'max_depth': 5, 'min_samples_leaf': 10}",
+   "auc_cv_moyenne": 0.8407004429678848,
+   "auc_cv_ecart_type": 0.017900531473343317
+  }
+ ],
+ "retenu": "Régression logistique",
+ "seuil_medical": {
+  "Régression logistique": 0.295,
+  "Random Forest": 0.33499999999999996
+ },
+ "cible_rappel": 0.8,
+ "diff_auc_ic": [
+  -0.02640589656342001,
+  0.027737641567186968
+ ],
+ "diff_rappel_ic": [
+  -0.05357142857142855,
+  0.05454545454545451
+ ],
+ "erreurs": {
+  "lr": 48,
+  "rf": 41,
+  "communes": 40
+ },
+ "taux_err_insuline_imputee": 32.142857142857146,
+ "taux_err_insuline_mesuree": 30.0,
+ "n_insuline_imputee_test": 84
+}

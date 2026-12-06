@@ -1,0 +1,38 @@
+SET
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 730
+INSERT 0 6
+INSERT 0 4
+INSERT 0 4
+INSERT 0 4
+INSERT 0 12
+INSERT 0 12
+ annee |      produit       | primes  | rembourse | ratio_sp_pct 
+-------+--------------------+---------+-----------+--------------
+  2025 | Santé Famille      | 1600.00 |   1136.00 |         71.0
+  2025 | Santé Individuelle |  500.00 |     76.00 |         15.2
+  2025 | Santé Senior       | 3000.00 |   2340.00 |         78.0
+  2026 | Santé Famille      |  800.00 |    104.00 |         13.0
+  2026 | Santé Individuelle |  250.00 |         0 |          0.0
+  2026 | Santé Senior       | 1500.00 |   1950.00 |        130.0
+(6 rows)
+
+ maladie_chronique | nb_sinistres | cout_moyen | jours_hospitalisation_moyens 
+-------------------+--------------+------------+------------------------------
+ t                 |            7 |        348 |                          1.4
+ f                 |            5 |        634 |                          2.6
+(2 rows)
+

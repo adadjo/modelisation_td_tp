@@ -1,0 +1,9 @@
+variable,coefficient_standardise
+glucose,1.019
+imc,0.5799
+grossesses,0.322
+pedigree_diabete,0.2103
+age,0.1576
+pli_cutane,0.0673
+insuline,-0.0033
+tension_diastolique,-0.0041

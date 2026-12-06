@@ -1,0 +1,86 @@
+=== 1. Importation ===
+           actif       date     prix  rendement  volatilite
+0  ACTION_BANQUE 2026-05-18  2998.89   0.011655    0.020017
+1  ACTION_BANQUE 2026-05-19  2988.30  -0.003531    0.019808
+2  ACTION_BANQUE 2026-05-20  3044.27   0.018730    0.020307
+3  ACTION_BANQUE 2026-05-21  3021.35  -0.007529    0.020368
+4  ACTION_BANQUE 2026-05-22  3023.63   0.000755    0.017767 
+
+Dimensions : (720, 5)
+actif                    str
+date          datetime64[us]
+prix                 float64
+rendement            float64
+volatilite           float64
+dtype: object 
+
+Valeurs manquantes :
+ actif         0
+date          0
+prix          0
+rendement     0
+volatilite    0
+dtype: int64 
+
+Doublons (actif, date) : 0
+Observations par actif :
+ actif
+ACTION_BANQUE      120
+ACTION_TECH        120
+DEVISE_USD         120
+FONDS_ACTIONS      120
+OBLIGATION_ETAT    120
+OR                 120
+dtype: int64 
+
+Écart maximal rendement(fichier) vs rendement(prix) : 5.00e-07
+
+=== 2-4. Comparaison des actifs ===
+                 rendement_moyen_jour_%  ...  meilleur_jour_%
+actif                                    ...                 
+ACTION_TECH                        0.14  ...             4.66
+ACTION_BANQUE                      0.09  ...             4.21
+FONDS_ACTIONS                      0.06  ...             2.45
+OBLIGATION_ETAT                    0.01  ...             0.75
+OR                                 0.06  ...             4.20
+DEVISE_USD                         0.03  ...             1.24
+
+[6 rows x 10 columns] 
+
+=== 5. Matrice de corrélation (rendements journaliers) ===
+actif            ACTION_TECH  ACTION_BANQUE  ...    OR  DEVISE_USD
+actif                                        ...                  
+ACTION_TECH             1.00           0.47  ...  0.12        0.09
+ACTION_BANQUE           0.47           1.00  ... -0.04        0.03
+FONDS_ACTIONS           0.82           0.77  ...  0.08        0.06
+OBLIGATION_ETAT        -0.17           0.06  ...  0.23        0.01
+OR                      0.12          -0.04  ...  1.00       -0.37
+DEVISE_USD              0.09           0.03  ... -0.37        1.00
+
+[6 rows x 6 columns] 
+
+                                      0
+corr_moyenne_dans_bloc_actions    0.686
+corr_moyenne_actions_vs_autres    0.018
+corr_moyenne_entre_autres_actifs -0.043 
+
+=== 7. Comportements différents ===
+                 corr_moyenne_autres  ...                                        profil
+actif                                 ...                                              
+ACTION_TECH                    0.266  ...  évolue avec le marché actions ; très volatil
+ACTION_BANQUE                  0.257  ...  évolue avec le marché actions ; très volatil
+FONDS_ACTIONS                  0.333  ...                 évolue avec le marché actions
+OBLIGATION_ETAT                0.012  ...  diversifiant : peu corrélé aux autres actifs
+OR                             0.006  ...  diversifiant : peu corrélé aux autres actifs
+DEVISE_USD                    -0.037  ...  diversifiant : peu corrélé aux autres actifs
+
+[6 rows x 4 columns] 
+
+=== Effet de diversification ===
+                     portefeuille  ...  reduction_du_risque_%
+0  3 actifs actions (équipondéré)  ...                  12.13
+1          6 actifs (équipondéré)  ...                  32.68
+
+[2 rows x 5 columns] 
+
+Figures enregistrées dans : /home/claude/livrables/TP2_Portefeuille_Financier/figures

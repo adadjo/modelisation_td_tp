@@ -1,0 +1,7 @@
+modele,metrique,ic95_bas,ic95_haut
+Régression logistique,auc,0.7361,0.8714
+Régression logistique,rappel,0.3469,0.6154
+Régression logistique,accuracy,0.6169,0.7597
+Random Forest,auc,0.737,0.8741
+Random Forest,rappel,0.3455,0.6141
+Random Forest,accuracy,0.6623,0.7987

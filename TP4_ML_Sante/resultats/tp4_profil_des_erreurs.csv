@@ -1,0 +1,5 @@
+groupe,effectif,glucose,imc,age,pedigree,insuline_manquante
+Vrais positifs,26,163.08,37.57,38.46,0.61,61.54
+Vrais négatifs,80,101.77,29.64,29.21,0.4,51.25
+Faux positifs,20,150.45,37.18,37.2,0.38,50.0
+Faux négatifs,28,118.57,32.37,34.32,0.48,60.71

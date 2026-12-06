@@ -1,0 +1,21 @@
+{
+ "n_lignes": 14,
+ "n_lignes_avec_probleme": 8,
+ "patients_avec_probleme": [
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "libelles_pathologie_distincts": 7,
+ "pathologies_reelles": 5,
+ "manquants": {
+  "tension": 1,
+  "glycemie": 1,
+  "antecedents": 1
+ }
+}

@@ -1,0 +1,9 @@
+variable,moyenne,ecart_type
+glucose,0.101,0.0228
+imc,0.0377,0.0158
+age,0.0281,0.0101
+pedigree_diabete,0.0094,0.0063
+grossesses,0.0088,0.0051
+insuline,0.0077,0.0074
+pli_cutane,-0.0006,0.0036
+tension_diastolique,-0.0043,0.0028

@@ -1,0 +1,115 @@
+=== 1. Chargement ===
+   grossesses  glucose  tension_diastolique  ...  pedigree_diabete  age  diabete
+0           6      148                   72  ...             0.627   50        1
+1           1       85                   66  ...             0.351   31        0
+2           8      183                   64  ...             0.672   32        1
+3           1       89                   66  ...             0.167   21        0
+4           0      137                   40  ...             2.288   33        1
+
+[5 rows x 9 columns] 
+
+Dimensions : (768, 9)
+
+=== 2-3. Exploration ===
+grossesses               int64
+glucose                  int64
+tension_diastolique      int64
+pli_cutane               int64
+insuline                 int64
+imc                    float64
+pedigree_diabete       float64
+age                      int64
+diabete                  int64
+dtype: object 
+
+                     count    mean     std  ...     50%     75%     max
+grossesses           768.0    3.85    3.37  ...    3.00    6.00   17.00
+glucose              768.0  120.89   31.97  ...  117.00  140.25  199.00
+tension_diastolique  768.0   69.11   19.36  ...   72.00   80.00  122.00
+pli_cutane           768.0   20.54   15.95  ...   23.00   32.00   99.00
+insuline             768.0   79.80  115.24  ...   30.50  127.25  846.00
+imc                  768.0   31.99    7.88  ...   32.00   36.60   67.10
+pedigree_diabete     768.0    0.47    0.33  ...    0.37    0.63    2.42
+age                  768.0   33.24   11.76  ...   29.00   41.00   81.00
+diabete              768.0    0.35    0.48  ...    0.00    1.00    1.00
+
+[9 rows x 8 columns] 
+
+Répartition de la cible :
+ diabete
+0    500
+1    268
+Name: count, dtype: int64 
+ diabete
+0    65.1 %
+1    34.9 %
+Name: count, dtype: str 
+
+Zéros physiologiquement impossibles (= valeurs manquantes) :
+ glucose                  5
+tension_diastolique     35
+pli_cutane             227
+insuline               374
+imc                     11
+dtype: int64 
+
+=== 4. Valeurs manquantes après recodage des 0 ===
+                      nb_manquants  pourcentage
+insuline                      374        48.70
+pli_cutane                    227        29.56
+tension_diastolique            35         4.56
+imc                            11         1.43
+glucose                         5         0.65 
+
+Lignes complètes : 392 sur 768 (supprimer les lignes incomplètes ferait perdre 376 patientes)
+
+=== 5-6. Séparation ===
+Apprentissage : 614 patientes (34.9 % de diabétiques)
+Test          : 154 patientes (35.1 % de diabétiques)
+
+Régression logistique  meilleurs paramètres : {'clf__C': 0.1}  | AUC validation croisée = 0.844 ± 0.016
+Random Forest          meilleurs paramètres : {'clf__max_depth': 5, 'clf__min_samples_leaf': 10}  | AUC validation croisée = 0.841 ± 0.018
+
+=== 8. Métriques sur le jeu de test (seuil 0,5) ===
+                        modele  accuracy  precision  rappel  specificite    f1  VP  FP  FN  VN   auc
+Référence (classe majoritaire)     0.649      0.000   0.000         1.00 0.000   0   0  54 100 0.500
+         Régression logistique     0.688      0.565   0.481         0.80 0.520  26  20  28  80 0.810
+                 Random Forest     0.734      0.667   0.481         0.87 0.559  26  13  28  87 0.811
+
+Intervalles de confiance à 95 % (bootstrap) :
+                modele metrique  ic95_bas  ic95_haut
+Régression logistique      auc     0.736      0.871
+Régression logistique   rappel     0.347      0.615
+Régression logistique accuracy     0.617      0.760
+        Random Forest      auc     0.737      0.874
+        Random Forest   rappel     0.345      0.614
+        Random Forest accuracy     0.662      0.799
+Différence d'AUC (RF − LR) : IC95 % = [-0.026 ; 0.028]
+Différence de rappel (RF − LR) : IC95 % = [-0.054 ; 0.055]
+
+=== 9. Effet du seuil (choisi sur l'apprentissage, évalué sur le test) ===
+               modele         regle  seuil  accuracy  precision  rappel  specificite    f1  VP  FP  FN  VN
+Régression logistique     seuil 0,5  0.500     0.688      0.565   0.481         0.80 0.520  26  20  28  80
+Régression logistique seuil médical  0.295     0.727      0.579   0.815         0.68 0.677  44  32  10  68
+        Random Forest     seuil 0,5  0.500     0.734      0.667   0.481         0.87 0.559  26  13  28  87
+        Random Forest seuil médical  0.335     0.727      0.581   0.796         0.69 0.672  43  31  11  69
+
+Modèle retenu (règle : AUC de validation croisée, à égalité le plus simple) : Régression logistique
+
+=== 10. Profil moyen selon le type de prédiction (Régression logistique, seuil 0,5) ===
+                 effectif  glucose    imc    age  pedigree  insuline_manquante
+groupe                                                                       
+Vrais positifs        26   163.08  37.57  38.46      0.61               61.54
+Vrais négatifs        80   101.77  29.64  29.21      0.40               51.25
+Faux positifs         20   150.45  37.18  37.20      0.38               50.00
+Faux négatifs         28   118.57  32.37  34.32      0.48               60.71
+Erreurs : LR = 48, RF = 41, communes aux deux modèles = 40
+Taux d'erreur (Régression logistique) : insuline imputée = 32.1 % (n=84) | insuline mesurée = 30.0 % (n=70)
+Taux d'erreur par tranche d'âge :
+                 size  mean
+tranche                   
+21-29 ans         85  23.5
+30-39 ans         30  40.0
+40 ans et plus    39  41.0
+
+Terminé : figures et résultats enregistrés.

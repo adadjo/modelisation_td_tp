@@ -1,0 +1,15 @@
+patient_id,age,pathologie,traitement,nombre_jours,tension,glycemie,antecedents
+101,54,Diabète type 2,Insuline,6,150.0,1.8,Oui
+102,67,Hypertension,Amlodipine,4,165.0,0.95,Oui
+103,45,Diabète type 2,Metformine,3,135.0,126.0,Non
+104,71,Insuffisance cardiaque,Furosémide,9,,1.1,Oui
+105,38,Asthme,Salbutamol,2,120.0,0.9,Non
+105,38,Asthme,Salbutamol,2,120.0,0.9,Non
+106,59,HTA,Amlodipine,5,1400.0,1.05,Oui
+107,250,Pneumonie,Amoxicilline,7,110.0,5.4,Non
+108,63,diabete T2,Metformine,-3,148.0,1.7,Oui
+109,47,Diabète type 2,Gliclazide,4,138.0,,N/A
+110,52,Hypertension,Enalapril,0,155.0,1.0,oui
+111,74,Pneumonie,Amoxicilline,11,105.0,1.3,Oui
+112,29,Asthme,Salbutamol,1,118.0,0.85,Non
+113,66,Insuffisance cardiaque,Furosémide,8,128.0,1.15,Oui

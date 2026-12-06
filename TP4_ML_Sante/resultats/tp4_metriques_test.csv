@@ -1,0 +1,4 @@
+modele,accuracy,precision,rappel,specificite,f1,VP,FP,FN,VN,auc
+Référence (classe majoritaire),0.6494,0.0,0.0,1.0,0.0,0,0,54,100,0.5
+Régression logistique,0.6883,0.5652,0.4815,0.8,0.52,26,20,28,80,0.8104
+Random Forest,0.7338,0.6667,0.4815,0.87,0.5591,26,13,28,87,0.8107

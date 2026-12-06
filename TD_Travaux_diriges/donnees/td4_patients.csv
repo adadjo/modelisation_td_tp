@@ -1,0 +1,6 @@
+patient,age,tension,cholesterol,antecedent,maladie
+P1,25,110,160,Non,Non
+P2,55,150,240,Oui,Oui
+P3,40,130,190,Non,Non
+P4,62,160,260,Oui,Oui
+P5,35,120,170,Non,Non

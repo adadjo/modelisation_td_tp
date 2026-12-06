@@ -1,0 +1,5 @@
+modele,accuracy,precision,rappel,f1,roc_auc,pr_auc,fraudes_detectees,fausses_alertes,fraudes_manquees
+Référence : « toujours normale »,0.9961,0.0,0.0,0.0,0.5,0.0039,0,0,118
+Régression logistique (sans poids),0.9963,0.64,0.1356,0.2238,0.9375,0.3185,16,9,102
+Régression logistique (classes pondérées),0.8835,0.028,0.8475,0.0541,0.9339,0.3155,100,3477,18
+Random Forest (classes pondérées),0.9954,0.4118,0.4153,0.4135,0.9129,0.3766,49,70,69

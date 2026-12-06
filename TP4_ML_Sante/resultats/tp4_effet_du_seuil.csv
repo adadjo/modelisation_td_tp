@@ -1,0 +1,5 @@
+modele,regle,seuil,accuracy,precision,rappel,specificite,f1,VP,FP,FN,VN
+Régression logistique,"seuil 0,5",0.5,0.6883,0.5652,0.4815,0.8,0.52,26,20,28,80
+Régression logistique,seuil médical,0.295,0.7273,0.5789,0.8148,0.68,0.6769,44,32,10,68
+Random Forest,"seuil 0,5",0.5,0.7338,0.6667,0.4815,0.87,0.5591,26,13,28,87
+Random Forest,seuil médical,0.335,0.7273,0.5811,0.7963,0.69,0.6719,43,31,11,69

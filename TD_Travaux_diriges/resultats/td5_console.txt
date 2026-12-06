@@ -1,0 +1,57 @@
+    patient_id  age              pathologie    traitement  nombre_jours  tension  glycemie antecedents
+0          101   54          Diabète type 2      Insuline             6    150.0      1.80         Oui
+1          102   67            Hypertension    Amlodipine             4    165.0      0.95         Oui
+2          103   45          Diabète type 2    Metformine             3    135.0    126.00         Non
+3          104   71  Insuffisance cardiaque    Furosémide             9      NaN      1.10         Oui
+4          105   38                  Asthme    Salbutamol             2    120.0      0.90         Non
+5          105   38                  Asthme    Salbutamol             2    120.0      0.90         Non
+6          106   59                     HTA    Amlodipine             5   1400.0      1.05         Oui
+7          107  250               Pneumonie  Amoxicilline             7    110.0      5.40         Non
+8          108   63              diabete T2    Metformine            -3    148.0      1.70         Oui
+9          109   47          Diabète type 2    Gliclazide             4    138.0       NaN         N/A
+10         110   52            Hypertension     Enalapril             0    155.0      1.00         oui
+11         111   74               Pneumonie  Amoxicilline            11    105.0      1.30         Oui
+12         112   29                  Asthme    Salbutamol             1    118.0      0.85         Non
+13         113   66  Insuffisance cardiaque    Furosémide             8    128.0      1.15         Oui 
+
+Valeurs manquantes par colonne :
+ tension        1
+glycemie       1
+antecedents    1
+dtype: int64 
+
+                              probleme                                  regle  nb_valeurs_ou_lignes patients_concernes
+            Valeur manquante – tension                  tension absente (NaN)                     1                104
+           Valeur manquante – glycémie                 glycémie absente (NaN)                     1                109
+        Valeur manquante – antécédents                       modalité « N/A »                     1                109
+                               Doublon ligne identique à une ligne précédente                     1                105
+                Valeur aberrante – âge              âge hors de [0 ; 120] ans                     1                107
+            Valeur aberrante – tension        tension hors de [60 ; 260] mmHg                     1                106
+    Valeur aberrante – durée de séjour                       nombre_jours < 0                     1                108
+   Valeur à vérifier – durée de séjour                       nombre_jours = 0                     1                110
+ Unité hétérogène – glycémie (mg/dL ?)                          glycémie > 20                     1                103
+Unité hétérogène – glycémie (mmol/L ?)                      3 < glycémie ≤ 20                     1                107
+     Libellé non standard – pathologie  libellé hors de la liste de référence                     2           106, 108
+    Libellé non standard – antécédents           autre que « Oui » ou « Non »                     2           109, 110
+
+ {
+ "n_lignes": 14,
+ "n_lignes_avec_probleme": 8,
+ "patients_avec_probleme": [
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110
+ ],
+ "libelles_pathologie_distincts": 7,
+ "pathologies_reelles": 5,
+ "manquants": {
+  "tension": 1,
+  "glycemie": 1,
+  "antecedents": 1
+ }
+}

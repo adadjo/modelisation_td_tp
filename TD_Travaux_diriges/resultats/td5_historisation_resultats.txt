@@ -1,0 +1,27 @@
+SET
+DROP TABLE
+CREATE TABLE
+CREATE INDEX
+INSERT 0 3
+BEGIN
+UPDATE 1
+INSERT 0 1
+COMMIT
+         traitement         | date_debut |  date_fin  | jours 
+----------------------------+------------+------------+-------
+ Metformine                 | 2025-01-10 | 2025-06-30 |   171
+ Metformine + Gliclazide    | 2025-07-01 | 2026-02-28 |   242
+ Insulinothérapie           | 2026-03-01 | 2026-09-01 |   184
+ Insulinothérapie renforcée | 2026-09-01 |            |    63
+(4 rows)
+
+       traitement        
+-------------------------
+ Metformine + Gliclazide
+(1 row)
+
+         traitement         
+----------------------------
+ Insulinothérapie renforcée
+(1 row)
+

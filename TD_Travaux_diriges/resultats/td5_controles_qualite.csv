@@ -1,0 +1,13 @@
+probleme,regle,nb_valeurs_ou_lignes,patients_concernes
+Valeur manquante – tension,tension absente (NaN),1,104
+Valeur manquante – glycémie,glycémie absente (NaN),1,109
+Valeur manquante – antécédents,modalité « N/A »,1,109
+Doublon,ligne identique à une ligne précédente,1,105
+Valeur aberrante – âge,âge hors de [0 ; 120] ans,1,107
+Valeur aberrante – tension,tension hors de [60 ; 260] mmHg,1,106
+Valeur aberrante – durée de séjour,nombre_jours < 0,1,108
+Valeur à vérifier – durée de séjour,nombre_jours = 0,1,110
+Unité hétérogène – glycémie (mg/dL ?),glycémie > 20,1,103
+Unité hétérogène – glycémie (mmol/L ?),3 < glycémie ≤ 20,1,107
+Libellé non standard – pathologie,libellé hors de la liste de référence,2,"106, 108"
+Libellé non standard – antécédents,autre que « Oui » ou « Non »,2,"109, 110"

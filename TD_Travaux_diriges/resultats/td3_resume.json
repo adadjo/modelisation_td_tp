@@ -1,0 +1,37 @@
+{
+ "n": 100000,
+ "taux_fraude": 0.004,
+ "nb_fraudes": 394,
+ "nb_exceptionnels": 1167,
+ "n_app": 70000,
+ "n_test": 30000,
+ "fraudes_test": 118,
+ "k_examines": 300,
+ "fraudes_signalees": 51,
+ "zscore": [
+  {
+   "montant": 110.0,
+   "moyenne_historique": 87.5,
+   "ecart_type": 29.861,
+   "z_score": 0.753,
+   "mediane": 90.0,
+   "mad": 20.0,
+   "z_robuste": 0.674,
+   "borne_haute_iqr": 153.75,
+   "au_dessus_borne": false,
+   "rapport_a_la_moyenne": 1.257
+  },
+  {
+   "montant": 15000.0,
+   "moyenne_historique": 87.5,
+   "ecart_type": 29.861,
+   "z_score": 499.401,
+   "mediane": 90.0,
+   "mad": 20.0,
+   "z_robuste": 502.84,
+   "borne_haute_iqr": 153.75,
+   "au_dessus_borne": true,
+   "rapport_a_la_moyenne": 171.429
+  }
+ ]
+}
